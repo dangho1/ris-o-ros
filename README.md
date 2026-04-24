@@ -37,8 +37,8 @@ This project is configured with `@sveltejs/adapter-netlify`.
 
 - Set environment variables in your hosting provider:
   - `RESEND_API_KEY`
-  - `FEEDBACK_TO_EMAIL` (optional, defaults to `dangho98@gmail.com`)
-  - `FEEDBACK_FROM_EMAIL` (optional, defaults to `onboarding@resend.dev`)
+  - `FEEDBACK_TO_EMAIL` 
+  - `FEEDBACK_FROM_EMAIL` 
 
 ## Notes for later Google Sheets integration
 
