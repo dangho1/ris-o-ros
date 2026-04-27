@@ -25,7 +25,7 @@
 <main>
   <section class="frame">
     <div class="intro">
-      <p class="eyebrow">Badmintonklubben</p>
+      <p class="eyebrow">Fyrisfjädern</p>
       <h1>Ris & Ros-låda</h1>
       <p class="lead">
         Hjälp Sportkommittén att göra klubben bättre. Skriv vad som funkar bra,
