@@ -17,19 +17,33 @@
     crossorigin="anonymous"
   />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Kanit:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 </svelte:head>
 
 <main>
+  <header class="site-header" aria-label="Fyrisfjädern Badmintonklubb">
+    <a class="brand" href="https://www.fyrisfjadern.se/">
+      <img
+        src="https://www.fyrisfjadern.se/wp-content/uploads/2022/11/cropped-page-logo-1.png"
+        alt="Fyrisfjädern Badmintonklubb"
+      />
+      <span>
+        <strong>Fyrisfjädern</strong>
+        <small>Sveriges mest framgångsrika badmintonklubb</small>
+      </span>
+    </a>
+    <p>Ris & Ros</p>
+  </header>
+
   <section class="frame">
     <div class="intro">
       <p class="eyebrow">Fyrisfjädern</p>
       <h1>Ris & Ros-låda</h1>
       <p class="lead">
         Hjälp Sportkommittén att göra klubben bättre. Skriv vad som funkar bra,
-        vad som kan förbattras, eller ge förslag till nya idéer.
+        vad som kan förbättras, eller ge förslag till nya idéer.
       </p>
       <ul>
         <li>Du kan vara anonym eller ange namn.</li>
@@ -95,8 +109,56 @@
 <style>
   main {
     display: grid;
+    gap: 1.1rem;
     place-items: center;
-    padding: 2.2rem 1rem 3rem;
+    padding: 1rem 1rem 3rem;
+  }
+
+  .site-header {
+    width: min(1080px, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .brand img {
+    width: 56px;
+    height: auto;
+  }
+
+  .brand span {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .brand strong,
+  .site-header > p {
+    font-family: 'Kanit', 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .brand small {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .site-header > p {
+    color: var(--accent);
+    letter-spacing: 0.08em;
   }
 
   .frame {
@@ -110,34 +172,53 @@
   .intro,
   .card {
     border: 1px solid var(--line);
-    border-radius: 28px;
+    border-radius: 4px;
     background: var(--card);
     box-shadow: var(--shadow);
-    backdrop-filter: blur(8px);
   }
 
   .intro {
+    position: relative;
+    overflow: hidden;
     padding: clamp(1.35rem, 2vw + 1rem, 2.2rem);
+    border-color: transparent;
+    background:
+      linear-gradient(135deg, rgba(0, 103, 177, 0.92), rgba(54, 96, 166, 0.9)),
+      url('https://www.fyrisfjadern.se/wp-content/uploads/2025/12/587276961_18542564515051797_8164897240643130448_n-e1765970807143.jpg') center / cover;
+    color: white;
+  }
+
+  .intro::after {
+    content: '';
+    position: absolute;
+    right: -4rem;
+    bottom: -4rem;
+    width: 13rem;
+    height: 13rem;
+    border: 26px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
   }
 
   .eyebrow {
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--ink-soft);
+    color: var(--gold);
     margin-bottom: 0.8rem;
   }
 
   h1 {
-    font-size: clamp(2rem, 6vw, 3.25rem);
+    max-width: 8ch;
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    text-transform: uppercase;
     margin-bottom: 0.9rem;
   }
 
   .lead {
     max-width: 52ch;
     font-size: 1.05rem;
-    color: var(--ink-soft);
+    color: rgba(255, 255, 255, 0.9);
   }
 
   ul {
@@ -150,7 +231,7 @@
 
   li::before {
     content: "•";
-    color: var(--accent);
+    color: var(--gold);
     font-weight: 700;
     margin-right: 0.45rem;
   }
@@ -162,11 +243,15 @@
   }
 
   h2 {
-    font-size: 1.45rem;
+    color: var(--accent);
+    font-size: 1.55rem;
+    text-transform: uppercase;
     margin-bottom: 0.3rem;
   }
 
   label {
+    color: var(--ink);
+    font-size: 0.92rem;
     font-weight: 700;
     margin-top: 0.45rem;
   }
@@ -177,8 +262,8 @@
     width: 100%;
     padding: 0.75rem 0.85rem;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fffefc;
+    border-radius: 2px;
+    background: #ffffff;
     transition:
       border-color 150ms ease,
       box-shadow 150ms ease;
@@ -200,20 +285,22 @@
   button {
     margin-top: 0.8rem;
     border: 0;
-    border-radius: 999px;
-    padding: 0.85rem 1.1rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, #c83e1e, #e7673f);
+    border-radius: 2px;
+    padding: 0.9rem 1.1rem;
+    font-family: 'Kanit', 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: var(--accent);
     color: white;
     cursor: pointer;
     transition:
       transform 120ms ease,
-      filter 120ms ease;
+      background 120ms ease;
   }
 
   button:hover {
     transform: translateY(-1px);
-    filter: saturate(1.05);
+    background: var(--accent-dark);
   }
 
   button:active {
@@ -222,7 +309,7 @@
 
   .message {
     margin: 0.2rem 0 0.55rem;
-    border-radius: 11px;
+    border-radius: 2px;
     padding: 0.65rem 0.8rem;
     font-weight: 600;
   }
@@ -249,12 +336,23 @@
 
   @media (min-width: 900px) {
     main {
-      padding: 3.5rem 1.5rem;
+      padding: 1.4rem 1.5rem 3.5rem;
     }
 
     .frame {
       grid-template-columns: 1.05fr 0.95fr;
       gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .site-header > p {
+      display: none;
     }
   }
 </style>

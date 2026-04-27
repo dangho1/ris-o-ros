@@ -3,7 +3,7 @@ import { Resend } from "resend";
 import { env } from "$env/dynamic/private";
 import type { Actions } from "./$types";
 
-const CATEGORIES = new Set(["Traening", "Ledning", "Schema", "Ovrigt"]);
+const CATEGORIES = new Set(["Träning", "Ledning", "Schema", "Övrigt"]);
 
 function normalizeText(value: FormDataEntryValue | null): string {
   return typeof value === "string" ? value.trim() : "";
@@ -49,14 +49,14 @@ export const actions: Actions = {
     }
 
     if (feedback.length > 3000 || name.length > 120) {
-      return fail(400, { message: "Texten är for lång.", values });
+      return fail(400, { message: "Texten är för lång.", values });
     }
 
     const apiKey = env.RESEND_API_KEY;
     if (!apiKey) {
       console.error("Missing RESEND_API_KEY");
       return fail(500, {
-        message: "Tjänsten ar inte konfigurerad än. Kontakta Sportkommittén.",
+        message: "Tjänsten är inte konfigurerad än. Kontakta Sportkommittén.",
         values,
       });
     }
@@ -94,7 +94,7 @@ export const actions: Actions = {
     if (error) {
       console.error("Resend send failed", error);
       return fail(500, {
-        message: "Kunde inte skicka just nu. Försok igen om en liten stund.",
+        message: "Kunde inte skicka just nu. Försök igen om en liten stund.",
         values,
       });
     }
